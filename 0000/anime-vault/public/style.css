@@ -1,0 +1,429 @@
+:root {
+  --neon: #00d1ff;
+}
+
+/* Netflix-style header */
+header {
+  backdrop-filter: blur(12px) brightness(1.1);
+  background: rgba(0,0,0,0.3);
+  box-shadow: 0 2px 24px #e50914a0;
+}
+.text-red-500 {
+  color: #e50914;
+}
+.drop-shadow-15 {
+  filter: drop-shadow(0 0 15px #e50914);
+}
+nav a {
+  position: relative;
+  transition: color 0.2s, filter 0.2s;
+}
+nav a:hover {
+  color: #e50914;
+  filter: drop-shadow(0 0 10px #e50914);
+}
+
+/* Glassmorphic form and controls */
+form, .glass, .backdrop-blur-md {
+  backdrop-filter: blur(12px) brightness(1.1);
+  background: rgba(0,0,0,0.3);
+  box-shadow: 0 2px 24px #000a;
+}
+input, select, button {
+  transition: box-shadow 0.2s, transform 0.2s, filter 0.2s;
+}
+input:focus, select:focus {
+  box-shadow: 0 0 0 2px #e50914, 0 0 12px #e50914;
+  border-color: #e50914;
+}
+button:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 20px #e50914);
+}
+
+/* Netflix-style anime cards */
+#cards .group {
+  background: rgba(0,0,0,0.2);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 24px #e50914a0;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+#cards .group:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 4px 32px #e50914, 0 2px 24px #fff2;
+}
+#cards img {
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+  border-radius: 1rem 1rem 0 0;
+}
+#cards .absolute {
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 1rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#cards .group .opacity-0 {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#cards .group:hover .opacity-0 {
+  opacity: 1;
+}
+#cards button {
+  background: #e50914;
+  color: #fff;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 1.1rem;
+  margin-left: 0.25rem;
+  transition: transform 0.2s, filter 0.2s;
+}
+#cards button:hover {
+  background: #ffd700;
+  color: #222;
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px #ffd700);
+}
+
+/* Sakura petals animation (optional) */
+.petal {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  animation: petals 12s linear infinite;
+}
+@keyframes petals {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(500px) rotate(360deg); opacity: 0; }
+}
+
+.neon-text {
+  color: var(--neon);
+}
+
+.card.anime-card {
+  background: radial-gradient(120% 120% at 0% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
+              radial-gradient(120% 120% at 100% 0%, rgba(217, 70, 239, 0.08), transparent 40%),
+              linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(17, 24, 39, 0.75));
+  color: #eee;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+  will-change: transform, box-shadow;
+}
+
+.card.anime-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 32px rgba(0, 209, 255, 0.18);
+  border-color: rgba(0, 209, 255, 0.35);
+  filter: saturate(1.1);
+}
+
+/* Netflix-style poster card */
+.netflix-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--anime-dark, #0b1220);
+  box-shadow: 0 2px 24px #000a;
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.poster:hover img {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 48px var(--neon), 0 2px 24px var(--netflix-red);
+  filter: saturate(1.2) brightness(1.1);
+}
+.poster .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.0) 40%, rgba(0,0,0,.85) 95%);
+  pointer-events: none;
+}
+.poster .meta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  color: #fff;
+  z-index: 1;
+}
+.poster .title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 0 12px var(--neon));
+}
+.poster .sub {
+  font-size: 12px;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+.poster .sub i {
+  font-size: 14px;
+}
+
+.btn.glow:hover {
+  box-shadow: 0 0 12px rgba(0, 209, 255, 0.7), 0 0 24px rgba(0, 209, 255, 0.4);
+}
+.badge-status {
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--neon);
+  text-shadow: 0 0 4px #000, 0 0 2px var(--neon);
+  filter: drop-shadow(0 0 12px var(--neon));
+}
+/* light mode tweak */
+body:not(.bg-dark) .card.anime-card {
+  background: #fff;
+  color: #222;
+}
+
+/* fade-in for cards */
+.fade-in {
+  animation: fadeIn 300ms ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+
+/* Toast animations */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Edit form animations */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slide-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Progress bar */
+.progress-bar {
+  margin-top: 8px;
+}
+.progress-bar .h-full {
+  transition: width 0.5s ease;
+}
+
+/* Card hover effects */
+.netflix-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.netflix-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(229, 9, 20, 0.3);
+}
+
+/* Card actions */
+.card-actions {
+  z-index: 10;
+}
+
+/* Input focus states */
+input:focus, select:focus {
+  transform: scale(1.02);
+}
+
+/* Error states */
+input.border-red-500, select.border-red-500 {
+  animation: shake 0.3s;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Skeleton loading improvements */
+.skeleton-card {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Better responsive design */
+@media (max-width: 768px) {
+  .netflix-card {
+    margin-bottom: 1rem;
+  }
+  .poster .meta {
+    padding: 12px;
+    font-size: 0.875rem;
+  }
+  .card-actions {
+    opacity: 1 !important;
+    position: static;
+    margin-top: 8px;
+    justify-content: center;
+  }
+}
+
+/* Premium Netflix-style option/filter/sort buttons */
+.filter-btn, #sort, #addBtn, #themeToggle {
+  background: var(--anime-glass);
+  color: #fff;
+  border: 1px solid var(--neon);
+  box-shadow: 0 2px 8px #000a;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.filter-btn:hover, #sort:hover, #addBtn:hover, #themeToggle:hover {
+  background: var(--netflix-red);
+  color: #fff;
+  box-shadow: 0 4px 24px var(--netflix-red), 0 2px 12px var(--neon);
+  transform: translateY(-2px) scale(1.04);
+}
+.filter-btn:active, #sort:active, #addBtn:active, #themeToggle:active {
+  background: var(--premium-gold);
+  color: #222;
+  box-shadow: 0 2px 8px var(--premium-gold);
+}
+
+/* Sliding effect for option buttons */
+.filter-btn::before, #sort::before, #addBtn::before, #themeToggle::before {
+  content: '';
+  position: absolute;
+  left: -100%;
+  top: 0; bottom: 0;
+  width: 200%;
+  background: linear-gradient(90deg, transparent, var(--neon) 60%, transparent);
+  transition: left 0.4s cubic-bezier(.4,2,.3,1);
+  z-index: 0;
+}
+.filter-btn:hover::before, #sort:hover::before, #addBtn:hover::before, #themeToggle:hover::before {
+  left: 0;
+}
+.filter-btn, #sort, #addBtn, #themeToggle {
+  z-index: 1;
+}
+
+/* Premium glow for Add button */
+#addBtn {
+  background: linear-gradient(90deg, var(--neon) 10%, var(--netflix-red) 90%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 0 16px var(--neon), 0 2px 12px var(--netflix-red);
+}
+#addBtn:hover {
+  background: linear-gradient(90deg, var(--netflix-red) 10%, var(--neon) 90%);
+  box-shadow: 0 0 32px var(--netflix-red), 0 2px 24px var(--neon);
+}
+
+/* Sakura petals effect */
+.sakura:before, .sakura:after {
+  pointer-events: none;
+  background-image:
+    radial-gradient(4px 6px at 20% 20%, rgba(255,182,193,.35) 60%, transparent 61%),
+    radial-gradient(5px 7px at 80% 10%, rgba(255,182,193,.25) 60%, transparent 61%),
+    radial-gradient(4px 6px at 50% 0%, rgba(255,182,193,.2) 60%, transparent 61%);
+  background-repeat: no-repeat;
+  animation: drift 18s linear infinite;
+}
+@keyframes drift {
+  from { transform: translateY(-10%); }
+  to { transform: translateY(10%); }
+}
+
+/* CSS Variables */
+:root {
+  --anime-dark: #0b1220;
+  --netflix-red: #e50914;
+  --premium-gold: #ffd700;
+  --sakura-pink: #ffb6c1;
+  --anime-glass: rgba(0, 0, 0, 0.3);
+  --neon: #00d1ff;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better form styling */
+form input:invalid:not(:placeholder-shown) {
+  border-color: #ef4444;
+}
+
+/* Loading state for buttons */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Improved empty state */
+#emptyState {
+  animation: fadeIn 0.5s ease;
+}
+
+/* Better card image handling */
+.poster img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.netflix-card:hover .poster img {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+

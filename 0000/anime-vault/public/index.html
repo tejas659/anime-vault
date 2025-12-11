@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .glass { backdrop-filter: blur(10px); background: rgba(17, 24, 39, 0.6); }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    document.documentElement.classList.add('dark');
+  </script>
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="/favicon.ico" />
+  <style> html, body { font-family: Inter, "Noto Sans JP", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; letter-spacing: .1px; } </style>
+  <script defer src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+  <header class="flex justify-between items-center p-4 fixed w-full z-50 backdrop-blur-md bg-black/30 shadow-lg">
+    <h1 class="text-3xl font-bold text-red-500 drop-shadow-[0_0_15px_red]">Anime Vault</h1>
+    <div class="flex items-center space-x-4">
+      <nav class="hidden md:flex space-x-6 text-white font-semibold">
+        <a href="#" class="hover:text-red-500 hover:drop-shadow-[0_0_10px_red] transition">Home</a>
+        <a href="#" class="hover:text-red-500 hover:drop-shadow-[0_0_10px_red] transition">My List</a>
+        <a href="#" class="hover:text-red-500 hover:drop-shadow-[0_0_10px_red] transition">Genres</a>
+      </nav>
+        <!-- Theme toggle button removed -->
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 pb-16">
+    <form id="addForm" class="flex flex-col md:flex-row gap-4 p-6 bg-black/30 backdrop-blur-md rounded-xl shadow-lg mt-24">
+      <div class="flex-1">
+        <input id="title" type="text" placeholder="🎬 Title *" required class="w-full px-4 py-3 rounded-lg bg-black/50 text-white focus:ring-2 focus:ring-red-500 outline-none border border-white/20 transition-all" />
+        <span class="error-message hidden text-red-400 text-xs mt-1 block"></span>
+      </div>
+      <div class="flex-1">
+        <input id="cover" type="url" placeholder="🖼️ Cover URL (optional)" class="w-full px-4 py-3 rounded-lg bg-black/50 text-white focus:ring-2 focus:ring-red-500 outline-none border border-white/20 transition-all" />
+        <span class="error-message hidden text-red-400 text-xs mt-1 block"></span>
+      </div>
+      <div class="w-32">
+        <input id="episodesWatched" type="number" min="0" placeholder="📺 Watched" class="w-full px-4 py-3 rounded-lg bg-black/50 text-white focus:ring-2 focus:ring-red-500 outline-none border border-white/20 transition-all" />
+        <span class="error-message hidden text-red-400 text-xs mt-1 block"></span>
+      </div>
+      <div class="w-32">
+        <input id="totalEpisodes" type="number" min="0" placeholder="🎯 Total" class="w-full px-4 py-3 rounded-lg bg-black/50 text-white focus:ring-2 focus:ring-red-500 outline-none border border-white/20 transition-all" />
+        <span class="error-message hidden text-red-400 text-xs mt-1 block"></span>
+      </div>
+      <div class="w-40">
+        <select id="status" class="w-full px-4 py-3 rounded-lg bg-black/50 text-white focus:ring-2 focus:ring-red-500 outline-none border border-white/20 transition-all">
+          <option>Watching</option>
+          <option>Completed</option>
+          <option>Plan to Watch</option>
+        </select>
+      </div>
+      <div class="w-32">
+        <input id="rating" type="number" min="1" max="10" placeholder="⭐ Rating (1-10)" class="w-full px-4 py-3 rounded-lg bg-black/50 text-white focus:ring-2 focus:ring-red-500 outline-none border border-white/20 transition-all" />
+        <span class="error-message hidden text-red-400 text-xs mt-1 block"></span>
+      </div>
+      <button id="addBtn" type="submit" class="px-6 py-3 bg-gradient-to-r from-red-500 to-red-600 rounded-lg text-white font-bold hover:scale-105 hover:drop-shadow-[0_0_20px_red] transition-all shadow-lg hover:shadow-red-500/50 flex items-center gap-2">
+        <i class="ph ph-plus"></i> Add
+      </button>
+    </form>
+
+    <div class="flex flex-wrap justify-between items-center p-4 bg-black/30 backdrop-blur-md rounded-xl mt-4 shadow-lg">
+      <input id="search" type="text" placeholder="🔍 Search anime..." class="px-4 py-2 rounded-lg bg-black/50 text-white focus:ring-2 focus:ring-red-500 outline-none flex-1 border border-white/20" />
+      <select id="sort" class="px-4 py-2 rounded-lg bg-black/50 text-white focus:ring-2 focus:ring-red-500 outline-none ml-2 border border-white/20">
+        <option value="createdAt:desc">Sort by Newest</option>
+        <option value="title:asc">Sort by Name (A→Z)</option>
+        <option value="title:desc">Sort by Name (Z→A)</option>
+        <option value="rating:desc">Sort by Rating (High→Low)</option>
+        <option value="rating:asc">Sort by Rating (Low→High)</option>
+      </select>
+      <select id="statusFilter" class="px-4 py-2 rounded-lg bg-black/50 text-white focus:ring-2 focus:ring-red-500 outline-none ml-2 border border-white/20">
+        <option value="">All Status</option>
+        <option value="Watching">Watching</option>
+        <option value="Completed">Completed</option>
+        <option value="Plan to Watch">Plan to Watch</option>
+      </select>
+    </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mt-6" id="cards"></div>
+  
+  <!-- Empty State -->
+  <div id="emptyState" class="hidden text-center py-16 mt-8">
+    <div class="inline-block p-8 bg-black/30 backdrop-blur-md rounded-2xl">
+      <i class="ph ph-film-strip text-6xl text-red-500 mb-4 block"></i>
+      <h3 class="text-2xl font-bold mb-2">No anime found</h3>
+      <p class="text-gray-400 mb-6">Start building your collection by adding your first anime!</p>
+    </div>
+  </div>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2"></div>
+
+  <footer class="border-t border-white/10 mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-white/50">© <span id="year"></span> Anime Vault</div>
+  </footer>
+
+  <script src="/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+
